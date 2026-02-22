@@ -8,7 +8,6 @@ df = pd.read_csv("matches.csv")
 
 teams = sorted(df['team1'].unique())
 cities = sorted(df['city'].dropna().unique())
-venues = sorted(df['venue'].unique())
 seasons = sorted(df['season'].unique())
 
 st.title("🏏 IPL Match Winner Predictor")
@@ -26,7 +25,8 @@ toss_winner = st.selectbox("Toss Winner", [team1, team2])
 
 toss_decision = st.selectbox("Toss Decision", ["bat", "field"])
 
-venue = st.selectbox("Venue", venues)
+filtered_venues = sorted(df[df['city'] == city]['venue'].unique())
+venue = st.selectbox("Venue", filtered_venues)
 
 dl_applied = st.selectbox("DL Applied?", [0, 1])
 
