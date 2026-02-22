@@ -56,3 +56,25 @@ if st.button("Predict Winner"):
 
     st.success(f"🏆 Predicted Winner: {winner}")
     st.info(f"📊 Winning Probability: {round(win_prob*100, 2)}%")
+
+    # 🔍 Search match in dataset
+    actual_match = df[
+        (df['season'] == season) &
+        (df['city'] == city) &
+        (df['team1'] == team1) &
+        (df['team2'] == team2) &
+        (df['venue'] == venue) &
+        (df['toss_winner'] == toss_winner) &
+        (df['toss_decision'] == toss_decision)
+    ]
+
+    if not actual_match.empty:
+        actual_winner = actual_match['winner'].values[0]
+        st.write("📌 Actual Winner:", actual_winner)
+
+        if actual_winner == winner:
+            st.success("✅ Model Prediction was Correct!")
+        else:
+            st.error("❌ Model Prediction was Incorrect!")
+    else:
+        st.warning("⚠ This exact match not found in dataset.")
